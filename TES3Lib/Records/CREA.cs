@@ -206,17 +206,22 @@ namespace TES3Lib.Records
 
                 if (property.PropertyType.IsGenericType)
                 {
-                    var subrecordList = property.GetValue(this) as IEnumerable;
-                    if (subrecordList is null) continue;
+                    if (property.GetValue(this) is not IEnumerable subrecordList)
+                    {
+                        continue;
+                    }
+
                     foreach (var sub in subrecordList)
                     {
                         data.AddRange((sub as Subrecord).SerializeSubrecord());
                     }
                     continue;
                 }
-                var subrecord = (Subrecord)property.GetValue(this);
-                if (subrecord is null) continue;
-                data.AddRange(subrecord.SerializeSubrecord());
+
+                if (property.GetValue(this) is Subrecord subrecord)
+                {
+                    data.AddRange(subrecord.SerializeSubrecord());
+                }
             }
 
             uint flagSerialized = 0;

@@ -144,7 +144,7 @@ namespace TES3Landgen
             {
                 LandTextures = new Dictionary<int, string>();
                 LandTextures.Add(0, "#222222"); //default land texture
-                foreach (LTEX texture in PluginRef.Records.Where(x => x.Name == "LTEX"))
+                foreach (LTEX texture in PluginRef.Records.Where(x => x.Name == "LTEX").Cast<LTEX>())
                 {
                     var hash = texture.NAME.EditorId.GetHashCode().ToString("X");
                     LandTextures.Add(texture.INTV.IndexNumber + 1, $"#{hash.Substring(0, hash.Length - 2)}");
@@ -168,7 +168,7 @@ namespace TES3Landgen
                 var merged = new HashSet<LAND>();
                 for (int i = PluginsRef.Count - 1; i >= 0; i--)
                 {
-                    foreach (LAND land in PluginsRef[i].Records.Where(x => x.Name == "LAND"))
+                    foreach (LAND land in PluginsRef[i].Records.Where(x => x.Name == "LAND").Cast<LAND>())
                     {
                         merged.Add(land);
                     }
@@ -370,7 +370,7 @@ namespace TES3Landgen
 
         private VNML CreateVertexNormalSubrecord(int offsetX, int offsetY, float[,] importedHeightMap)
         {
-            var normals = new normal[HEIGHT_CELL_SIZE, HEIGHT_CELL_SIZE];
+            var normals = new Normal[HEIGHT_CELL_SIZE, HEIGHT_CELL_SIZE];
             for (int y = 0 - 1; y >= 0; y--)
             {
                 for (int x = normals.GetLength(1) - 1; x >= 0; x--)
