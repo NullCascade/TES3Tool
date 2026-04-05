@@ -39,7 +39,7 @@ namespace TES3Lib
                     }
 
                     var data = new byte[HeaderSize + size];
-                    fileStream.Read(data, 0, HeaderSize + size);
+                    fileStream.ReadExactly(data, 0, HeaderSize + size);
 
                     TES3.AddRecordThreadSafe(null);
                     var index = TES3.Records.Count - 1;
@@ -76,7 +76,7 @@ namespace TES3Lib
                     }
 
                     var data = new byte[HeaderSize + size];
-                    fileStream.Read(data, 0, HeaderSize + size);
+                    fileStream.ReadExactly(data, 0, HeaderSize + size);
 
                     TES3.Records.Add(BuildRecord(name, data));
                 }
